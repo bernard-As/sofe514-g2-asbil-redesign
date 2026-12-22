@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asbil Bilişim: computer and networking products (student prototype)</title>
+<meta name="claude:search" content="Home page of a student prototype, in Turkish and English, that redesigns a computer and networking shop website for accessibility. Visitors type a product model code into a large search box or call one of the two shops, whose phone numbers are shown in big type, and see new products as a price list.">
+<meta name="description" content="Type a product code to see stock and price, or call the shops in Lefkoşa and Gazimağusa. SOFE514 student prototype.">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<script src="../js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">Skip to content</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Student prototype</strong>, not the official Asbil site. <a href="comparison.html">Before and after</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Language"><a href="../index.html" lang="tr" hreflang="tr">TR<span class="sr-only"> Türkçe</span></a><a href="index.html" lang="en" hreflang="en" aria-current="true">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, home page</span></a>
+      <a class="header-call" href="tel:+903922273177"><span lang="tr">Lefkoşa</span> 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menu</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Main menu">
+        <ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="products.html">Networking products</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <section class="intro" aria-labelledby="baslik">
+    <div class="wrap intro-grid">
+      <div>
+        <h1 id="baslik">Type a product code, see stock and price</h1>
+        <form class="code-search" action="products.html" method="get" role="search">
+          <label for="q">Product code or name</label>
+          <div class="search">
+            <input type="search" id="q" name="q" autocomplete="off">
+            <button class="button button--primary" type="submit">Search</button>
+          </div>
+        </form>
+        <p class="examples">Examples: <a href="products.html?q=RE190">RE190</a> <a href="products.html?q=CPE610">CPE610</a> <a href="products.html?q=WDA1220">WDA1220</a></p>
+      </div>
+
+      <section class="counter" aria-labelledby="ara">
+        <h2 id="ara">Or call the shop</h2>
+        <ul class="shops">
+        <li class="shop">
+          <h3><span lang="tr">Lefkoşa</span></h3>
+          <a class="phone-xl" href="tel:+903922273177">0392 227 31 77</a>
+          <span class="phone-alt">Mobile: <a href="tel:+905488509890">0548 850 98 90</a></span>
+          <address><span lang="tr">Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</span></address>
+        </li>
+        <li class="shop">
+          <h3><span lang="tr">Gazimağusa</span></h3>
+          <a class="phone-xl" href="tel:+905488509884">0548 850 98 84</a>
+          <address><span lang="tr">Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</span></address>
+        </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="yeni">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 id="yeni">New networking products</h2>
+        <a href="products.html">All networking products (6)</a>
+      </div>
+      <div class="catalog-head" aria-hidden="true"><span>Product</span><span>Stock</span><span>Price</span></div>
+      <ul class="catalog">
+        <li>
+          <article class="item">
+            <img class="item-img" src="../img/cpe610-320.webp" srcset="../img/cpe610-320.webp 320w, ../img/cpe610-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a flat white outdoor antenna panel on a pole" decoding="async">
+            <div class="item-main">
+              <h3 class="item-title"><a href="product-cpe610.html"><span class="code">CPE610</span><span class="item-name">TP-Link 5 GHz 300 Mbps 23 dBi outdoor CPE</span></a></h3>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>In stock: 4</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$105.00</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="item">
+            <img class="item-img" src="../img/re190-320.webp" srcset="../img/re190-320.webp 320w, ../img/re190-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a white range extender with a blue Wi-Fi symbol" decoding="async">
+            <div class="item-main">
+              <h3 class="item-title"><a href="product-re190.html"><span class="code">RE190</span><span class="item-name">TP-Link AC750 dual-band range extender</span></a></h3>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Out of stock.<span class="stock-note"> Call to order.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Sale price: </span>$30.00<del><span class="sr-only">Was: </span>$37.00</del><span class="discount">19% off</span></p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="item">
+            <img class="item-img" src="../img/tx-bt-320.webp" srcset="../img/tx-bt-320.webp 320w, ../img/tx-bt-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a small black Bluetooth USB receiver with its cap beside it" decoding="async">
+            <div class="item-main">
+              <h3 class="item-title"><a href="product-tx-bt.html"><span class="code">TXACBT01</span><span class="item-name">TX Bluetooth wireless music receiver</span></a></h3>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>In stock: 3</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$9.00</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="small-print spaced">Prices are examples seen on asbilonline.com on 15 December 2026.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong><span lang="tr">Lefkoşa</span></strong><a href="tel:+903922273177">0392 227 31 77</a><address><span lang="tr">Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</span></address></li>
+        <li><strong><span lang="tr">Gazimağusa</span></strong><a href="tel:+905488509884">0548 850 98 84</a><address><span lang="tr">Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</span></address></li>
+    </ul>
+    <nav aria-label="Company links">
+      <ul class="foot-links">
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">These pages are a student prototype made for the SOFE514 Web Technologies and Services course (Group 2). They have no connection with Asbil Bilişim LTD. The product drawings are our own.</p>
+  </div>
+</footer>
+<script type="module" src="../js/keep-fields.js"></script>
+</body>
+</html>

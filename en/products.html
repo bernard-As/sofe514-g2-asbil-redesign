@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networking products | Asbil Bilişim (student prototype)</title>
+<meta name="claude:search" content="Product list page of an accessible shop website prototype in Turkish and English, laid out like a price list. Visitors search, filter by stock and sort six networking products, each led by its model code, with a drawing, stock and price.">
+<meta name="description" content="Range extenders, switches, Powerline and wireless adapters: code, stock and price.">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<script src="../js/menu.js" defer></script>
+<script src="../js/urunler.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">Skip to content</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Student prototype</strong>, not the official Asbil site. <a href="comparison.html">Before and after</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Language"><a href="../urunler.html" lang="tr" hreflang="tr">TR<span class="sr-only"> Türkçe</span></a><a href="products.html" lang="en" hreflang="en" aria-current="true">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, home page</span></a>
+      <a class="header-call" href="tel:+903922273177"><span lang="tr">Lefkoşa</span> 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menu</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Main menu">
+        <ul><li><a href="index.html">Home</a></li><li><a href="products.html" aria-current="page">Networking products</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <div class="wrap section">
+    <nav class="breadcrumb" aria-label="You are here">
+      <ol>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html" aria-current="page">Networking products</a></li>
+      </ol>
+    </nav>
+
+    <h1>Networking products</h1>
+    <p class="lead">Wireless and wired network products for home and office.</p>
+
+    <form class="filters" id="urun-filtre" role="search" aria-label="Filter products">
+      <div class="field">
+        <label for="ara">Search by code or name</label>
+        <input type="search" id="ara" name="q" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sirala">Sort</label>
+        <select id="sirala" name="sirala">
+          <option value="onerilen">Recommended</option>
+          <option value="artan">Price: low to high</option>
+          <option value="azalan">Price: high to low</option>
+        </select>
+      </div>
+      <label class="check" for="stokta"><input type="checkbox" id="stokta" name="stokta"> In-stock items only</label>
+    </form>
+
+    <p class="result-count" id="urun-sayisi" role="status">6 products</p>
+
+    <div class="catalog-head" aria-hidden="true"><span>Product</span><span>Stock</span><span>Price</span></div>
+    <ul class="catalog" id="urun-listesi">
+        <li id="cpe610" data-ad="CPE610 TP-Link 5 GHz 300 Mbps 23 dBi outdoor CPE" data-fiyat="105.0" data-stok="4">
+          <article class="item">
+            <img class="item-img" src="../img/cpe610-320.webp" srcset="../img/cpe610-320.webp 320w, ../img/cpe610-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a flat white outdoor antenna panel on a pole" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="product-cpe610.html"><span class="code">CPE610</span><span class="item-name">TP-Link 5 GHz 300 Mbps 23 dBi outdoor CPE</span></a></h2>
+              <p class="item-desc">Builds a long-range wireless link between two buildings.</p>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>In stock: 4</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$105.00</p>
+              <a class="ask" href="contact.html?urun=TP-Link%20CPE610">Ask about it<span class="sr-only">: TP-Link CPE610</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="pfs3010" data-ad="PFS3010-8ET-96 Dahua 8-port PoE switch, unmanaged" data-fiyat="95.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="../img/pfs3010-320.webp" srcset="../img/pfs3010-320.webp 320w, ../img/pfs3010-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a black switch with eight network ports and status lights" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="product-pfs3010.html"><span class="code">PFS3010-8ET-96</span><span class="item-name">Dahua 8-port PoE switch, unmanaged</span></a></h2>
+              <p class="item-desc">Powers cameras and access points through the network cable.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Out of stock.<span class="stock-note"> Call to order.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$95.00</p>
+              <a class="ask" href="contact.html?urun=Dahua%20PFS3010-8ET-96">Ask about it<span class="sr-only">: Dahua PFS3010-8ET-96</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="re190" data-ad="RE190 TP-Link AC750 dual-band range extender" data-fiyat="30.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="../img/re190-320.webp" srcset="../img/re190-320.webp 320w, ../img/re190-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a white range extender with a blue Wi-Fi symbol" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="product-re190.html"><span class="code">RE190</span><span class="item-name">TP-Link AC750 dual-band range extender</span></a></h2>
+              <p class="item-desc">Carries Wi-Fi to the far rooms of a home.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Out of stock.<span class="stock-note"> Call to order.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Sale price: </span>$30.00<del><span class="sr-only">Was: </span>$37.00</del><span class="discount">19% off</span></p>
+              <a class="ask" href="contact.html?urun=TP-Link%20RE190">Ask about it<span class="sr-only">: TP-Link RE190</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="wpa7510" data-ad="TL-WPA7510 KIT TP-Link AC750 Powerline adapter kit" data-fiyat="125.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="../img/wpa7510-320.webp" srcset="../img/wpa7510-320.webp 320w, ../img/wpa7510-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of two white Powerline adapters side by side" loading="lazy" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="product-wpa7510.html"><span class="code">TL-WPA7510 KIT</span><span class="item-name">TP-Link AC750 Powerline adapter kit</span></a></h2>
+              <p class="item-desc">Carries the internet to another room through the electrical wiring.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Out of stock.<span class="stock-note"> Call to order.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$125.00</p>
+              <a class="ask" href="contact.html?urun=TP-Link%20TL-WPA7510%20KIT">Ask about it<span class="sr-only">: TP-Link TL-WPA7510 KIT</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="tx-bt" data-ad="TXACBT01 TX Bluetooth wireless music receiver" data-fiyat="9.0" data-stok="3">
+          <article class="item">
+            <img class="item-img" src="../img/tx-bt-320.webp" srcset="../img/tx-bt-320.webp 320w, ../img/tx-bt-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a small black Bluetooth USB receiver with its cap beside it" loading="lazy" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="product-tx-bt.html"><span class="code">TXACBT01</span><span class="item-name">TX Bluetooth wireless music receiver</span></a></h2>
+              <p class="item-desc">Sends music from a phone to a wired speaker.</p>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>In stock: 3</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$9.00</p>
+              <a class="ask" href="contact.html?urun=TX%20TXACBT01">Ask about it<span class="sr-only">: TX TXACBT01</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="rangemax" data-ad="WDA1220 Dark RangeMax 1200 Mbps USB wireless adapter" data-fiyat="22.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="../img/rangemax-320.webp" srcset="../img/rangemax-320.webp 320w, ../img/rangemax-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Drawing of a black USB wireless adapter with a red stripe" loading="lazy" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="product-rangemax.html"><span class="code">WDA1220</span><span class="item-name">Dark RangeMax 1200 Mbps USB wireless adapter</span></a></h2>
+              <p class="item-desc">Connects a computer without Wi-Fi to a wireless network.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Out of stock.<span class="stock-note"> Call to order.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Price: </span>$22.00</p>
+              <a class="ask" href="contact.html?urun=Dark%20WDA1220">Ask about it<span class="sr-only">: Dark WDA1220</span></a>
+            </div>
+          </article>
+        </li>
+    </ul>
+    <p class="small-print spaced">Prices are examples seen on asbilonline.com on 15 December 2026. Call the shop for current prices and stock.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong><span lang="tr">Lefkoşa</span></strong><a href="tel:+903922273177">0392 227 31 77</a><address><span lang="tr">Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</span></address></li>
+        <li><strong><span lang="tr">Gazimağusa</span></strong><a href="tel:+905488509884">0548 850 98 84</a><address><span lang="tr">Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</span></address></li>
+    </ul>
+    <nav aria-label="Company links">
+      <ul class="foot-links">
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">These pages are a student prototype made for the SOFE514 Web Technologies and Services course (Group 2). They have no connection with Asbil Bilişim LTD. The product drawings are our own.</p>
+  </div>
+</footer>
+<script type="module" src="../js/keep-fields.js"></script>
+</body>
+</html>

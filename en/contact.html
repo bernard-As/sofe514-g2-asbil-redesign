@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Asbil Bilişim (student prototype)</title>
+<meta name="claude:search" content="Contact page of an accessible shop website prototype in Turkish and English: two shops with large phone numbers and addresses, and a labelled message form with clear error messages that sends nothing.">
+<meta name="description" content="Phone numbers and addresses of the Lefkoşa and Gazimağusa shops, and a message form.">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<script src="../js/menu.js" defer></script>
+<script src="../js/iletisim.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">Skip to content</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Student prototype</strong>, not the official Asbil site. <a href="comparison.html">Before and after</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Language"><a href="../iletisim.html" lang="tr" hreflang="tr">TR<span class="sr-only"> Türkçe</span></a><a href="contact.html" lang="en" hreflang="en" aria-current="true">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, home page</span></a>
+      <a class="header-call" href="tel:+903922273177"><span lang="tr">Lefkoşa</span> 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menu</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Main menu">
+        <ul><li><a href="index.html">Home</a></li><li><a href="products.html">Networking products</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <div class="wrap section">
+    <h1>Contact</h1>
+    <p class="lead">For the fastest answer, call the shop. If you prefer to write, use this form.</p>
+
+    <div class="contact-grid">
+    <section class="counter" aria-labelledby="magazalar">
+      <h2 id="magazalar">Our shops</h2>
+      <ul class="shops">
+        <li class="shop">
+          <h3><span lang="tr">Lefkoşa</span></h3>
+          <a class="phone-xl" href="tel:+903922273177">0392 227 31 77</a>
+          <span class="phone-alt">Mobile: <a href="tel:+905488509890">0548 850 98 90</a></span>
+          <address><span lang="tr">Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</span></address>
+        </li>
+        <li class="shop">
+          <h3><span lang="tr">Gazimağusa</span></h3>
+          <a class="phone-xl" href="tel:+905488509884">0548 850 98 84</a>
+          <address><span lang="tr">Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</span></address>
+        </li>
+      </ul>
+      <p class="spaced">Email: <a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="form-baslik">
+      <h2 id="form-baslik">Write to us</h2>
+      <p>Fields marked with an asterisk (*) are required.</p>
+
+      <div class="error-summary" id="hata-ozeti" tabindex="-1" aria-labelledby="hata-baslik" hidden>
+        <h2 id="hata-baslik">There is a problem with the form</h2>
+        <ul id="hata-listesi"></ul>
+      </div>
+
+      <form class="contact-form" id="iletisim-formu" method="post">
+        <div class="name-row">
+          <div class="field">
+            <label for="ad">First name *</label>
+            <input type="text" id="ad" name="ad" autocomplete="given-name" required aria-describedby="ad-hata">
+            <p class="field-error" id="ad-hata" hidden></p>
+          </div>
+          <div class="field">
+            <label for="soyad">Last name *</label>
+            <input type="text" id="soyad" name="soyad" autocomplete="family-name" required aria-describedby="soyad-hata">
+            <p class="field-error" id="soyad-hata" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="telefon">Phone number</label>
+          <span class="hint" id="telefon-ipucu">Optional. For example 0548 123 45 67</span>
+          <input type="tel" id="telefon" name="telefon" autocomplete="tel" aria-describedby="telefon-ipucu telefon-hata">
+          <p class="field-error" id="telefon-hata" hidden></p>
+        </div>
+        <div class="field">
+          <label for="eposta">Email address *</label>
+          <input type="email" id="eposta" name="eposta" autocomplete="email" required aria-describedby="eposta-hata">
+          <p class="field-error" id="eposta-hata" hidden></p>
+        </div>
+        <div class="field">
+          <label for="mesaj">Message *</label>
+          <textarea id="mesaj" name="mesaj" required aria-describedby="mesaj-hata"></textarea>
+          <p class="field-error" id="mesaj-hata" hidden></p>
+        </div>
+        <button class="button button--primary" type="submit">Send message</button>
+        <p class="small-print spaced">This prototype sends no messages; it only checks the form.</p>
+      </form>
+      <p class="form-status" id="form-durumu" role="status"></p>
+    </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong><span lang="tr">Lefkoşa</span></strong><a href="tel:+903922273177">0392 227 31 77</a><address><span lang="tr">Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</span></address></li>
+        <li><strong><span lang="tr">Gazimağusa</span></strong><a href="tel:+905488509884">0548 850 98 84</a><address><span lang="tr">Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</span></address></li>
+    </ul>
+    <nav aria-label="Company links">
+      <ul class="foot-links">
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">These pages are a student prototype made for the SOFE514 Web Technologies and Services course (Group 2). They have no connection with Asbil Bilişim LTD. The product drawings are our own.</p>
+  </div>
+</footer>
+<script type="module" src="../js/keep-fields.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before and after: Asbil redesign (SOFE514 Group 2)</title>
+<meta name="claude:search" content="Before-and-after comparison for a student web redesign, in Turkish and English: tables of accessibility checks on the original shop website and the redesign, colour contrast, Lighthouse scores, screenshots, a classmate timing test and design decisions.">
+<meta name="description" content="What we measured on asbilonline.com and on our accessible, responsive redesign.">
+<link rel="preload" href="../fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="../img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/style.css">
+<script src="../js/theme.js"></script>
+<script src="../js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">Skip to content</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Student prototype</strong>, not the official Asbil site. <a href="comparison.html">Before and after</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Language"><a href="../karsilastirma.html" lang="tr" hreflang="tr">TR<span class="sr-only"> Türkçe</span></a><a href="comparison.html" lang="en" hreflang="en" aria-current="true">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Dark theme</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, home page</span></a>
+      <a class="header-call" href="tel:+903922273177"><span lang="tr">Lefkoşa</span> 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menu</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Main menu">
+        <ul><li><a href="index.html">Home</a></li><li><a href="products.html">Networking products</a></li><li><a href="about.html">About us</a></li><li><a href="contact.html">Contact</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <div class="wrap section">
+    <h1>Before and after</h1>
+    <p class="lead">We redesigned four pages of Asbil Bilişim's online shop so that people who use a screen reader or only a keyboard can use them. This page compares the original site with our redesign.</p>
+
+    <h2 id="sonuc">The result</h2>
+    <ul class="tally">
+        <li><span class="tally-what">Links with no readable name, home page</span><span class="tally-num"><span class="sr-only">before </span><del>27</del><span class="sr-only">, after </span><ins>0</ins></span></li>
+        <li><span class="tally-what">Form fields with no label, contact page</span><span class="tally-num"><span class="sr-only">before </span><del>5</del><span class="sr-only">, after </span><ins>0</ins></span></li>
+        <li><span class="tally-what">Phone numbers you can tap to call, contact page</span><span class="tally-num"><span class="sr-only">before </span><del>0</del><span class="sr-only">, after </span><ins>3</ins></span></li>
+        <li><span class="tally-what">Contrast of white text on the orange button</span><span class="tally-num"><span class="sr-only">before </span><del>3.26:1</del><span class="sr-only">, after </span><ins>5.18:1</ins></span></li>
+    </ul>
+
+    <section class="section">
+      <h2 id="pages">The four pages</h2>
+      <div class="table-wrap" role="region" aria-labelledby="pages" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Page</th><th scope="col">Original (asbilonline.com)</th><th scope="col">Our redesign</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Home</th><td>/home</td><td><a href="index.html">Home</a></td></tr>
+            <tr><th scope="row">Product list</th><td>/shop/urunler (all products)</td><td><a href="products.html">Networking products</a> (networking)</td></tr>
+            <tr><th scope="row">About</th><td>/hakkimizda</td><td><a href="about.html">About us</a></td></tr>
+            <tr><th scope="row">Contact</th><td>/iletisim</td><td><a href="contact.html">Contact</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="check">Same code check on both sites</h2>
+      <p>We ran one script, <code>tests/audit.js</code>, in the browser console on each page on 21 December 2026. It counts problems that Lighthouse and WAVE also report. Each cell shows the original, then our redesign.</p>
+      <div class="table-wrap" role="region" aria-labelledby="check" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">What we counted</th><th scope="col">Home</th><th scope="col">Product list</th><th scope="col">About</th><th scope="col">Contact</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Main heading (h1)</th><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td></tr>
+          <tr><th scope="row">Main landmark</th><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td><td><span class="sr-only">before </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>1</strong></td></tr>
+          <tr><th scope="row">Skip link</th><td><span class="sr-only">before </span>no <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>yes</strong></td><td><span class="sr-only">before </span>no <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>yes</strong></td><td><span class="sr-only">before </span>no <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>yes</strong></td><td><span class="sr-only">before </span>no <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>yes</strong></td></tr>
+          <tr><th scope="row">Links with no readable name</th><td><span class="sr-only">before </span>27 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td><td><span class="sr-only">before </span>6 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td><td><span class="sr-only">before </span>6 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td><td><span class="sr-only">before </span>6 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td></tr>
+          <tr><th scope="row">Buttons with no readable name</th><td><span class="sr-only">before </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td><td><span class="sr-only">before </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td><td><span class="sr-only">before </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td><td><span class="sr-only">before </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0</strong></td></tr>
+          <tr><th scope="row">Form fields with no label</th><td><span class="sr-only">before </span>3 of 3 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0 of 1</strong></td><td><span class="sr-only">before </span>7 of 8 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0 of 3</strong></td><td><span class="sr-only">before </span>3 of 3 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>none</strong></td><td><span class="sr-only">before </span>5 of 8 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0 of 5</strong></td></tr>
+          <tr><th scope="row">Images with no alt text</th><td><span class="sr-only">before </span>8 of 50 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0 of 3</strong></td><td><span class="sr-only">before </span>0 of 7 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>0 of 6</strong></td><td><span class="sr-only">before </span>0 of 7 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>none</strong></td><td><span class="sr-only">before </span>0 of 12 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> after</span> <strong>none</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-print">On the original, 6 unnamed links appear on every page, so they sit in parts all pages share. The extra 21 on the home page are product pictures that are links with no name: a screen reader finds a link but not which product it opens.</p>
+      <p>On the original contact page, none of the three phone numbers can be tapped to call. In the redesign, every phone number is a call link, both shops' numbers are on the home page's first screen, and the Lefkoşa number is in the header of every page.</p>
+    </section>
+
+    <section class="section">
+      <h2 id="contrast">Colour contrast</h2>
+      <p>Normal text needs a contrast of at least 4.5:1 with its background.</p>
+      <div class="table-wrap" role="region" aria-labelledby="contrast" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Element</th><th scope="col">Original</th><th scope="col">Redesign</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">White text on an orange button</th><td>3.26:1 on #f45d25 (fails)</td><td><strong>5.18:1</strong> on #c2410c (passes)</td></tr>
+            <tr><th scope="row">Blue links on white</th><td>8.0:1</td><td><strong>8.0:1</strong> (same Asbil blue, #0047bb)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="tools">Lighthouse and WAVE</h2>
+      <div class="table-wrap" role="region" aria-labelledby="tools" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Page</th><th scope="col">Lighthouse accessibility, original</th><th scope="col">Lighthouse accessibility, redesign</th><th scope="col">Lighthouse performance, original</th><th scope="col">Lighthouse performance, redesign</th><th scope="col">WAVE errors, original</th><th scope="col">WAVE errors, redesign</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Home</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>99</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">Product list</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>99</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">About</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">Contact</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td><strong>99</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-print">A dash means not measured yet. Redesign scores: Lighthouse 12 in mobile mode, 21 December 2026, pages served from a local test server that does not compress files. GitHub Pages compresses them, so we will measure again there. Still to measure: the original site with Lighthouse (Chrome DevTools, mobile mode) and both sites with WAVE once our pages are on GitHub Pages.</p>
+    </section>
+
+    <section class="section">
+      <h2 id="shots">What changed on screen</h2>
+      <div class="shots">
+        <figure>
+          <img src="../img/once-baslik.webp" srcset="../img/once-baslik-568.webp 568w, ../img/once-baslik.webp 1135w" sizes="(min-width: 48em) min(46vw, 562px), 92vw" width="1135" height="104" alt="Original header: the search button is only a magnifier icon, and the white MARKALAR text sits on bright orange." loading="lazy">
+          <img class="spaced" src="../img/once-urunler.webp" srcset="../img/once-urunler-568.webp 568w, ../img/once-urunler.webp 1135w" sizes="(min-width: 48em) min(46vw, 562px), 92vw" width="1135" height="340" alt="Original product row: six product pictures, each a link with no name, above short cut-off product names." loading="lazy">
+          <figcaption>Original home page, desktop, 15 December 2026.</figcaption>
+        </figure>
+        <figure>
+          <img class="phone-shot" src="../img/sonra-ana-sayfa.webp" width="390" height="844" alt="Redesigned home page on a phone, in Turkish: blue header with the ASBİL name, then the heading 'Type a product code, see stock and price', a large labelled search box, example codes, and the start of the shops' phone numbers." loading="lazy">
+          <figcaption>Our home page on a phone, 390 pixels wide.</figcaption>
+        </figure>
+        <figure>
+          <img src="../img/once-iletisim.webp" srcset="../img/once-iletisim-568.webp 568w, ../img/once-iletisim.webp 960w" sizes="(min-width: 48em) min(46vw, 562px), 92vw" width="960" height="714" alt="Original contact page: two shop boxes with phone numbers as plain text, then a form whose field names are not connected to the fields." loading="lazy">
+          <figcaption>Original contact page, desktop.</figcaption>
+        </figure>
+        <figure>
+          <img class="phone-shot" src="../img/sonra-iletisim.webp" width="390" height="844" alt="Redesigned contact page on a phone, in Turkish: heading, a short sentence, then each shop with its phone number in large type you can tap to call." loading="lazy">
+          <figcaption>Our contact page on a phone.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="people">Classmate test</h2>
+      <p>Task: find the phone number of the Lefkoşa shop. Half of the testers start with the original and half with the redesign, so practice does not favour either version. With five people the times are a signal, not proof. A dash means not measured yet. Run this test on the Turkish pages, so both versions are in the same language.</p>
+      <div class="table-wrap" role="region" aria-labelledby="people" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Tester</th><th scope="col">Started with</th><th scope="col">Original (seconds)</th><th scope="col">Redesign (seconds)</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>Original</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">2</th><td>Redesign</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">3</th><td>Original</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">4</th><td>Redesign</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          <tr><th scope="row">5</th><td>Original</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">not measured yet</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 id="why">Design decisions we can explain</h2>
+      <ul class="decisions">
+        <li><h3>Built around the model code and the phone</h3><p>Asbil's customers and dealers search by product code, as its own search box says. So the home page opens with one large code search, the code is the biggest text on every product, and both shops' phone numbers share the first screen.</p></li>
+        <li><h3>A price list, not a wall of cards</h3><p>Products sit in rows with code, name, stock and price in the same place every time, so they can be compared by scanning down one column. Each product name is the link, never an unnamed picture.</p></li>
+        <li><h3>Phone first, then wider screens</h3><p>The base CSS is a single column for phones. Two breakpoints, at 48em and 64em, add columns for tablet and desktop. The menu folds behind a button only when JavaScript runs, so the links never disappear.</p></li>
+        <li><h3>Keep the brand, fix the contrast</h3><p>We kept Asbil's blue and orange so the shop still looks like itself, but darkened the orange from #f45d25 to #c2410c. White text on it goes from 3.26:1 to 5.18:1.</p></li>
+        <li><h3>Errors you can find and fix</h3><p>Every field has a visible label. Wrong fields are marked in the code and in words, and a summary at the top links to each one. The form says plainly that the prototype sends nothing.</p></li>
+        <li><h3>Two languages, one switch</h3><p>Every page exists in Turkish and in English. The TR | EN switch is a plain link to the same page in the other language, and each page declares its language, so screen readers pronounce it correctly.</p></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong><span lang="tr">Lefkoşa</span></strong><a href="tel:+903922273177">0392 227 31 77</a><address><span lang="tr">Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</span></address></li>
+        <li><strong><span lang="tr">Gazimağusa</span></strong><a href="tel:+905488509884">0548 850 98 84</a><address><span lang="tr">Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</span></address></li>
+    </ul>
+    <nav aria-label="Company links">
+      <ul class="foot-links">
+        <li><a href="about.html">About us</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">These pages are a student prototype made for the SOFE514 Web Technologies and Services course (Group 2). They have no connection with Asbil Bilişim LTD. The product drawings are our own.</p>
+  </div>
+</footer>
+</body>
+</html>
