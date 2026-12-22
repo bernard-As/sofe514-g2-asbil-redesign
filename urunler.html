@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ağ ürünleri | Asbil Bilişim (öğrenci prototipi)</title>
+<meta name="claude:search" content="Product list page of an accessible shop website prototype in Turkish and English, laid out like a price list. Visitors search, filter by stock and sort six networking products, each led by its model code, with a drawing, stock and price.">
+<meta name="description" content="Menzil genişletici, switch, Powerline ve kablosuz ağ adaptörleri: kod, stok ve fiyat.">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<script src="js/menu.js" defer></script>
+<script src="js/urunler.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Öğrenci prototipi</strong>, resmi Asbil sitesi değil. <a href="karsilastirma.html">Önce ve sonra</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Dil seçimi"><a href="urunler.html" lang="tr" hreflang="tr" aria-current="true">TR<span class="sr-only"> Türkçe</span></a><a href="en/products.html" lang="en" hreflang="en">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Koyu tema</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, ana sayfa</span></a>
+      <a class="header-call" href="tel:+903922273177">Lefkoşa 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul><li><a href="index.html">Ana sayfa</a></li><li><a href="urunler.html" aria-current="page">Ağ ürünleri</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <div class="wrap section">
+    <nav class="breadcrumb" aria-label="Bulunduğunuz yer">
+      <ol>
+        <li><a href="index.html">Ana sayfa</a></li>
+        <li><a href="urunler.html" aria-current="page">Ağ ürünleri</a></li>
+      </ol>
+    </nav>
+
+    <h1>Ağ ürünleri</h1>
+    <p class="lead">Ev ve iş yeri için kablosuz ve kablolu ağ ürünleri.</p>
+
+    <form class="filters" id="urun-filtre" role="search" aria-label="Ürünleri filtrele">
+      <div class="field">
+        <label for="ara">Kod ya da ad ile ara</label>
+        <input type="search" id="ara" name="q" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="sirala">Sırala</label>
+        <select id="sirala" name="sirala">
+          <option value="onerilen">Önerilen</option>
+          <option value="artan">Fiyat: düşükten yükseğe</option>
+          <option value="azalan">Fiyat: yüksekten düşüğe</option>
+        </select>
+      </div>
+      <label class="check" for="stokta"><input type="checkbox" id="stokta" name="stokta"> Yalnızca stoktaki ürünler</label>
+    </form>
+
+    <p class="result-count" id="urun-sayisi" role="status">6 ürün</p>
+
+    <div class="catalog-head" aria-hidden="true"><span>Ürün</span><span>Stok</span><span>Fiyat</span></div>
+    <ul class="catalog" id="urun-listesi">
+        <li id="cpe610" data-ad="CPE610 TP-Link 5 GHz 300 Mbps 23 dBi dış mekân CPE" data-fiyat="105.0" data-stok="4">
+          <article class="item">
+            <img class="item-img" src="img/cpe610-320.webp" srcset="img/cpe610-320.webp 320w, img/cpe610-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Direğe takılı, beyaz, düz panel dış mekân anteni çizimi" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="urun-cpe610.html"><span class="code">CPE610</span><span class="item-name">TP-Link 5 GHz 300 Mbps 23 dBi dış mekân CPE</span></a></h2>
+              <p class="item-desc">İki bina arasında uzun mesafeli kablosuz bağlantı kurar.</p>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>Stokta: 4 adet</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$105.00</p>
+              <a class="ask" href="iletisim.html?urun=TP-Link%20CPE610">Bu ürünü sor<span class="sr-only">: TP-Link CPE610</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="pfs3010" data-ad="PFS3010-8ET-96 Dahua 8 portlu PoE switch, yönetilemez" data-fiyat="95.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="img/pfs3010-320.webp" srcset="img/pfs3010-320.webp 320w, img/pfs3010-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Önünde sekiz ağ portu ve ışıkları olan siyah switch çizimi" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="urun-pfs3010.html"><span class="code">PFS3010-8ET-96</span><span class="item-name">Dahua 8 portlu PoE switch, yönetilemez</span></a></h2>
+              <p class="item-desc">Kameralara ve erişim noktalarına ağ kablosu üzerinden güç verir.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Stokta yok.<span class="stock-note"> Sipariş için arayın.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$95.00</p>
+              <a class="ask" href="iletisim.html?urun=Dahua%20PFS3010-8ET-96">Bu ürünü sor<span class="sr-only">: Dahua PFS3010-8ET-96</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="re190" data-ad="RE190 TP-Link AC750 çift bantlı menzil genişletici" data-fiyat="30.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="img/re190-320.webp" srcset="img/re190-320.webp 320w, img/re190-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Üzerinde mavi Wi-Fi simgesi olan beyaz menzil genişletici çizimi" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="urun-re190.html"><span class="code">RE190</span><span class="item-name">TP-Link AC750 çift bantlı menzil genişletici</span></a></h2>
+              <p class="item-desc">Wi-Fi sinyalini evin uzak odalarına taşır.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Stokta yok.<span class="stock-note"> Sipariş için arayın.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">İndirimli fiyat: </span>$30.00<del><span class="sr-only">Eski fiyat: </span>$37.00</del><span class="discount">%19 indirim</span></p>
+              <a class="ask" href="iletisim.html?urun=TP-Link%20RE190">Bu ürünü sor<span class="sr-only">: TP-Link RE190</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="wpa7510" data-ad="TL-WPA7510 KIT TP-Link AC750 Powerline adaptör seti" data-fiyat="125.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="img/wpa7510-320.webp" srcset="img/wpa7510-320.webp 320w, img/wpa7510-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Yan yana duran iki beyaz Powerline adaptör çizimi" loading="lazy" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="urun-wpa7510.html"><span class="code">TL-WPA7510 KIT</span><span class="item-name">TP-Link AC750 Powerline adaptör seti</span></a></h2>
+              <p class="item-desc">İnterneti elektrik tesisatı üzerinden başka bir odaya taşır.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Stokta yok.<span class="stock-note"> Sipariş için arayın.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$125.00</p>
+              <a class="ask" href="iletisim.html?urun=TP-Link%20TL-WPA7510%20KIT">Bu ürünü sor<span class="sr-only">: TP-Link TL-WPA7510 KIT</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="tx-bt" data-ad="TXACBT01 TX Bluetooth kablosuz müzik alıcısı" data-fiyat="9.0" data-stok="3">
+          <article class="item">
+            <img class="item-img" src="img/tx-bt-320.webp" srcset="img/tx-bt-320.webp 320w, img/tx-bt-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Kapağı yanında duran küçük siyah Bluetooth USB alıcı çizimi" loading="lazy" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="urun-tx-bt.html"><span class="code">TXACBT01</span><span class="item-name">TX Bluetooth kablosuz müzik alıcısı</span></a></h2>
+              <p class="item-desc">Telefondaki müziği kablolu bir hoparlöre aktarır.</p>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>Stokta: 3 adet</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$9.00</p>
+              <a class="ask" href="iletisim.html?urun=TX%20TXACBT01">Bu ürünü sor<span class="sr-only">: TX TXACBT01</span></a>
+            </div>
+          </article>
+        </li>
+        <li id="rangemax" data-ad="WDA1220 Dark RangeMax 1200 Mbps USB kablosuz ağ adaptörü" data-fiyat="22.0" data-stok="0">
+          <article class="item">
+            <img class="item-img" src="img/rangemax-320.webp" srcset="img/rangemax-320.webp 320w, img/rangemax-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Kırmızı şeritli siyah USB kablosuz ağ adaptörü çizimi" loading="lazy" decoding="async">
+            <div class="item-main">
+              <h2 class="item-title"><a href="urun-rangemax.html"><span class="code">WDA1220</span><span class="item-name">Dark RangeMax 1200 Mbps USB kablosuz ağ adaptörü</span></a></h2>
+              <p class="item-desc">Wi-Fi kartı olmayan bir bilgisayarı kablosuz ağa bağlar.</p>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Stokta yok.<span class="stock-note"> Sipariş için arayın.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$22.00</p>
+              <a class="ask" href="iletisim.html?urun=Dark%20WDA1220">Bu ürünü sor<span class="sr-only">: Dark WDA1220</span></a>
+            </div>
+          </article>
+        </li>
+    </ul>
+    <p class="small-print spaced">Fiyatlar 15 Aralık 2026'da asbilonline.com'da görülen örneklerdir. Güncel fiyat ve stok için mağazayı arayın.</p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong>Lefkoşa</strong><a href="tel:+903922273177">0392 227 31 77</a><address>Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</address></li>
+        <li><strong>Gazimağusa</strong><a href="tel:+905488509884">0548 850 98 84</a><address>Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</address></li>
+    </ul>
+    <nav aria-label="Kurumsal bağlantılar">
+      <ul class="foot-links">
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">Bu sayfalar SOFE514 Web Technologies and Services dersi için hazırlanmış bir öğrenci prototipidir (Grup 2). Asbil Bilişim LTD. ile bir bağlantısı yoktur. Ürün çizimleri ekibimize aittir.</p>
+  </div>
+</footer>
+<script type="module" src="js/keep-fields.js"></script>
+</body>
+</html>

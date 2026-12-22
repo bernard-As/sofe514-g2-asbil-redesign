@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>İletişim | Asbil Bilişim (öğrenci prototipi)</title>
+<meta name="claude:search" content="Contact page of an accessible shop website prototype in Turkish and English: two shops with large phone numbers and addresses, and a labelled message form with clear error messages that sends nothing.">
+<meta name="description" content="Lefkoşa ve Gazimağusa mağazalarının telefon ve adresleri, mesaj formu.">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<script src="js/menu.js" defer></script>
+<script src="js/iletisim.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Öğrenci prototipi</strong>, resmi Asbil sitesi değil. <a href="karsilastirma.html">Önce ve sonra</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Dil seçimi"><a href="iletisim.html" lang="tr" hreflang="tr" aria-current="true">TR<span class="sr-only"> Türkçe</span></a><a href="en/contact.html" lang="en" hreflang="en">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Koyu tema</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, ana sayfa</span></a>
+      <a class="header-call" href="tel:+903922273177">Lefkoşa 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul><li><a href="index.html">Ana sayfa</a></li><li><a href="urunler.html">Ağ ürünleri</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="iletisim.html" aria-current="page">İletişim</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <div class="wrap section">
+    <h1>İletişim</h1>
+    <p class="lead">En hızlı yanıt için mağazayı arayın. Yazmayı tercih ederseniz bu formu kullanın.</p>
+
+    <div class="contact-grid">
+    <section class="counter" aria-labelledby="magazalar">
+      <h2 id="magazalar">Mağazalarımız</h2>
+      <ul class="shops">
+        <li class="shop">
+          <h3>Lefkoşa</h3>
+          <a class="phone-xl" href="tel:+903922273177">0392 227 31 77</a>
+          <span class="phone-alt">Cep: <a href="tel:+905488509890">0548 850 98 90</a></span>
+          <address>Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</address>
+        </li>
+        <li class="shop">
+          <h3>Gazimağusa</h3>
+          <a class="phone-xl" href="tel:+905488509884">0548 850 98 84</a>
+          <address>Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</address>
+        </li>
+      </ul>
+      <p class="spaced">E-posta: <a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></p>
+    </section>
+
+    <section class="section" aria-labelledby="form-baslik">
+      <h2 id="form-baslik">Bize yazın</h2>
+      <p>Yıldızlı (*) alanlar zorunludur.</p>
+
+      <div class="error-summary" id="hata-ozeti" tabindex="-1" aria-labelledby="hata-baslik" hidden>
+        <h2 id="hata-baslik">Formda hata var</h2>
+        <ul id="hata-listesi"></ul>
+      </div>
+
+      <form class="contact-form" id="iletisim-formu" method="post">
+        <div class="name-row">
+          <div class="field">
+            <label for="ad">Adınız *</label>
+            <input type="text" id="ad" name="ad" autocomplete="given-name" required aria-describedby="ad-hata">
+            <p class="field-error" id="ad-hata" hidden></p>
+          </div>
+          <div class="field">
+            <label for="soyad">Soyadınız *</label>
+            <input type="text" id="soyad" name="soyad" autocomplete="family-name" required aria-describedby="soyad-hata">
+            <p class="field-error" id="soyad-hata" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="telefon">Telefon numaranız</label>
+          <span class="hint" id="telefon-ipucu">İsteğe bağlı. Örneğin 0548 123 45 67</span>
+          <input type="tel" id="telefon" name="telefon" autocomplete="tel" aria-describedby="telefon-ipucu telefon-hata">
+          <p class="field-error" id="telefon-hata" hidden></p>
+        </div>
+        <div class="field">
+          <label for="eposta">E-posta adresiniz *</label>
+          <input type="email" id="eposta" name="eposta" autocomplete="email" required aria-describedby="eposta-hata">
+          <p class="field-error" id="eposta-hata" hidden></p>
+        </div>
+        <div class="field">
+          <label for="mesaj">Mesajınız *</label>
+          <textarea id="mesaj" name="mesaj" required aria-describedby="mesaj-hata"></textarea>
+          <p class="field-error" id="mesaj-hata" hidden></p>
+        </div>
+        <button class="button button--primary" type="submit">Mesajı gönder</button>
+        <p class="small-print spaced">Bu prototip mesaj göndermez; yalnızca formu kontrol eder.</p>
+      </form>
+      <p class="form-status" id="form-durumu" role="status"></p>
+    </section>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong>Lefkoşa</strong><a href="tel:+903922273177">0392 227 31 77</a><address>Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</address></li>
+        <li><strong>Gazimağusa</strong><a href="tel:+905488509884">0548 850 98 84</a><address>Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</address></li>
+    </ul>
+    <nav aria-label="Kurumsal bağlantılar">
+      <ul class="foot-links">
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">Bu sayfalar SOFE514 Web Technologies and Services dersi için hazırlanmış bir öğrenci prototipidir (Grup 2). Asbil Bilişim LTD. ile bir bağlantısı yoktur. Ürün çizimleri ekibimize aittir.</p>
+  </div>
+</footer>
+<script type="module" src="js/keep-fields.js"></script>
+</body>
+</html>

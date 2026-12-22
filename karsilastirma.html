@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Önce ve sonra: Asbil yeniden tasarımı (SOFE514 Grup 2)</title>
+<meta name="claude:search" content="Before-and-after comparison for a student web redesign, in Turkish and English: tables of accessibility checks on the original shop website and the redesign, colour contrast, Lighthouse scores, screenshots, a classmate timing test and design decisions.">
+<meta name="description" content="asbilonline.com'da ve erişilebilir, duyarlı yeniden tasarımımızda ölçtüklerimiz.">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<script src="js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Öğrenci prototipi</strong>, resmi Asbil sitesi değil. <a href="karsilastirma.html">Önce ve sonra</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Dil seçimi"><a href="karsilastirma.html" lang="tr" hreflang="tr" aria-current="true">TR<span class="sr-only"> Türkçe</span></a><a href="en/comparison.html" lang="en" hreflang="en">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Koyu tema</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, ana sayfa</span></a>
+      <a class="header-call" href="tel:+903922273177">Lefkoşa 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul><li><a href="index.html">Ana sayfa</a></li><li><a href="urunler.html">Ağ ürünleri</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <div class="wrap section">
+    <h1>Önce ve sonra</h1>
+    <p class="lead">Asbil Bilişim'in online mağazasının dört sayfasını, ekran okuyucu kullananların ya da yalnızca klavyeyle gezinenlerin de kullanabilmesi için yeniden tasarladık. Bu sayfa orijinal siteyi bizim tasarımımızla karşılaştırır.</p>
+
+    <h2 id="sonuc">Kısaca sonuç</h2>
+    <ul class="tally">
+        <li><span class="tally-what">Okunabilir adı olmayan bağlantılar, ana sayfa</span><span class="tally-num"><span class="sr-only">önce </span><del>27</del><span class="sr-only">, sonra </span><ins>0</ins></span></li>
+        <li><span class="tally-what">Etiketi olmayan form alanları, iletişim sayfası</span><span class="tally-num"><span class="sr-only">önce </span><del>5</del><span class="sr-only">, sonra </span><ins>0</ins></span></li>
+        <li><span class="tally-what">Dokunarak aranabilen telefon numaraları, iletişim sayfası</span><span class="tally-num"><span class="sr-only">önce </span><del>0</del><span class="sr-only">, sonra </span><ins>3</ins></span></li>
+        <li><span class="tally-what">Turuncu düğme üzerindeki beyaz metnin kontrastı</span><span class="tally-num"><span class="sr-only">önce </span><del>3,26:1</del><span class="sr-only">, sonra </span><ins>5,18:1</ins></span></li>
+    </ul>
+
+    <section class="section">
+      <h2 id="pages">Dört sayfa</h2>
+      <div class="table-wrap" role="region" aria-labelledby="pages" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Sayfa</th><th scope="col">Orijinal (asbilonline.com)</th><th scope="col">Bizim tasarımımız</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Ana sayfa</th><td>/home</td><td><a href="index.html">Ana sayfa</a></td></tr>
+            <tr><th scope="row">Ürün listesi</th><td>/shop/urunler (tüm ürünler)</td><td><a href="urunler.html">Ağ ürünleri</a></td></tr>
+            <tr><th scope="row">Hakkımızda</th><td>/hakkimizda</td><td><a href="hakkimizda.html">Hakkımızda</a></td></tr>
+            <tr><th scope="row">İletişim</th><td>/iletisim</td><td><a href="iletisim.html">İletişim</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="check">İki sitede aynı kod kontrolü</h2>
+      <p>Her sayfada tarayıcı konsolunda aynı betiği, <code>tests/audit.js</code>, 21 Aralık 2026'da çalıştırdık. Lighthouse ve WAVE'in de bildirdiği sorunları sayar. Her hücrede önce orijinal site, sonra bizim tasarımımız var.</p>
+      <div class="table-wrap" role="region" aria-labelledby="check" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Saydığımız</th><th scope="col">Ana sayfa</th><th scope="col">Ürün listesi</th><th scope="col">Hakkımızda</th><th scope="col">İletişim</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Ana başlık (h1)</th><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td></tr>
+          <tr><th scope="row">Ana içerik bölgesi (main)</th><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td><td><span class="sr-only">önce </span>0 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>1</strong></td></tr>
+          <tr><th scope="row">İçeriğe geç bağlantısı</th><td><span class="sr-only">önce </span>yok <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>var</strong></td><td><span class="sr-only">önce </span>yok <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>var</strong></td><td><span class="sr-only">önce </span>yok <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>var</strong></td><td><span class="sr-only">önce </span>yok <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>var</strong></td></tr>
+          <tr><th scope="row">Okunabilir adı olmayan bağlantılar</th><td><span class="sr-only">önce </span>27 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td><td><span class="sr-only">önce </span>6 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td><td><span class="sr-only">önce </span>6 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td><td><span class="sr-only">önce </span>6 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td></tr>
+          <tr><th scope="row">Okunabilir adı olmayan düğmeler</th><td><span class="sr-only">önce </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td><td><span class="sr-only">önce </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td><td><span class="sr-only">önce </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td><td><span class="sr-only">önce </span>2 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0</strong></td></tr>
+          <tr><th scope="row">Etiketi olmayan form alanları</th><td><span class="sr-only">önce </span>3/3 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0/1</strong></td><td><span class="sr-only">önce </span>7/8 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0/3</strong></td><td><span class="sr-only">önce </span>3/3 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>yok</strong></td><td><span class="sr-only">önce </span>5/8 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0/5</strong></td></tr>
+          <tr><th scope="row">Alternatif metni olmayan görseller</th><td><span class="sr-only">önce </span>8/50 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0/3</strong></td><td><span class="sr-only">önce </span>0/7 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>0/6</strong></td><td><span class="sr-only">önce </span>0/7 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>yok</strong></td><td><span class="sr-only">önce </span>0/12 <svg class="arrow" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M1 6h13M9.5 1.5 14 6l-4.5 4.5"/></svg><span class="sr-only"> sonra</span> <strong>yok</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-print">Orijinal sitede 6 adsız bağlantı her sayfada var; yani tüm sayfaların paylaştığı bölümlerdeler. Ana sayfadaki fazladan 21 tanesi, adı olmayan bağlantı olarak kullanılan ürün resimleri: ekran okuyucu bir bağlantı bulur ama hangi ürünü açtığını bilemez.</p>
+      <p>Orijinal iletişim sayfasındaki üç telefon numarasının hiçbiri dokunarak aranamıyor. Bizim tasarımımızda her telefon numarası bir arama bağlantısı; iki mağazanın numarası ana sayfanın ilk ekranında, Lefkoşa numarası da her sayfanın üst kısmında.</p>
+    </section>
+
+    <section class="section">
+      <h2 id="contrast">Renk kontrastı</h2>
+      <p>Normal metin ile arka planı arasında en az 4,5:1 kontrast olmalı.</p>
+      <div class="table-wrap" role="region" aria-labelledby="contrast" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Öğe</th><th scope="col">Orijinal</th><th scope="col">Tasarımımız</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Turuncu düğme üzerinde beyaz metin</th><td>#f45d25 üzerinde 3,26:1 (geçmiyor)</td><td>#c2410c üzerinde <strong>5,18:1</strong> (geçiyor)</td></tr>
+            <tr><th scope="row">Beyaz üzerinde mavi bağlantılar</th><td>8,0:1</td><td><strong>8,0:1</strong> (aynı Asbil mavisi, #0047bb)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="tools">Lighthouse ve WAVE</h2>
+      <div class="table-wrap" role="region" aria-labelledby="tools" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Sayfa</th><th scope="col">Lighthouse erişilebilirlik, orijinal</th><th scope="col">Lighthouse erişilebilirlik, tasarımımız</th><th scope="col">Lighthouse performans, orijinal</th><th scope="col">Lighthouse performans, tasarımımız</th><th scope="col">WAVE hataları, orijinal</th><th scope="col">WAVE hataları, tasarımımız</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">Ana sayfa</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>99</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">Ürün listesi</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>99</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">Hakkımızda</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">İletişim</th><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>100</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td><strong>99</strong></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small-print">Çizgi, henüz ölçülmedi demektir. Tasarımımızın puanları: Lighthouse 12, mobil mod, 21 Aralık 2026; sayfalar dosyaları sıkıştırmayan yerel bir test sunucusundan. GitHub Pages dosyaları sıkıştırır; orada yeniden ölçeceğiz. Henüz ölçülecekler: orijinal site Lighthouse ile (Chrome DevTools, mobil mod) ve sayfalarımız GitHub Pages'e yüklendikten sonra iki site de WAVE ile.</p>
+    </section>
+
+    <section class="section">
+      <h2 id="shots">Ekranda ne değişti</h2>
+      <div class="shots">
+        <figure>
+          <img src="img/once-baslik.webp" srcset="img/once-baslik-568.webp 568w, img/once-baslik.webp 1135w" sizes="(min-width: 48em) min(46vw, 562px), 92vw" width="1135" height="104" alt="Orijinal başlık: arama düğmesi yalnızca bir büyüteç simgesi, beyaz MARKALAR yazısı ise parlak turuncu üzerinde." loading="lazy">
+          <img class="spaced" src="img/once-urunler.webp" srcset="img/once-urunler-568.webp 568w, img/once-urunler.webp 1135w" sizes="(min-width: 48em) min(46vw, 562px), 92vw" width="1135" height="340" alt="Orijinal ürün satırı: her biri adı olmayan bir bağlantı olan altı ürün resmi ve altında kesilmiş kısa ürün adları." loading="lazy">
+          <figcaption>Orijinal ana sayfa, masaüstü, 15 Aralık 2026.</figcaption>
+        </figure>
+        <figure>
+          <img class="phone-shot" src="img/sonra-ana-sayfa.webp" width="390" height="844" alt="Telefonda yeniden tasarlanmış ana sayfa: ASBİL adıyla mavi başlık, ardından 'Ürün kodunu yazın, stoğu ve fiyatı görün' başlığı, büyük ve etiketli bir arama kutusu, örnek kodlar ve mağaza telefonlarının başlangıcı." loading="lazy">
+          <figcaption>Bizim ana sayfamız telefonda, 390 piksel genişlikte.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/once-iletisim.webp" srcset="img/once-iletisim-568.webp 568w, img/once-iletisim.webp 960w" sizes="(min-width: 48em) min(46vw, 562px), 92vw" width="960" height="714" alt="Orijinal iletişim sayfası: telefon numaraları düz metin olan iki mağaza kutusu, ardından alan adları alanlara bağlı olmayan bir form." loading="lazy">
+          <figcaption>Orijinal iletişim sayfası, masaüstü.</figcaption>
+        </figure>
+        <figure>
+          <img class="phone-shot" src="img/sonra-iletisim.webp" width="390" height="844" alt="Telefonda yeniden tasarlanmış iletişim sayfası: başlık, kısa bir cümle, ardından her mağaza ve dokunarak aranabilen büyük telefon numarası." loading="lazy">
+          <figcaption>Bizim iletişim sayfamız telefonda.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2 id="people">Sınıf arkadaşı testi</h2>
+      <p>Görev: Lefkoşa mağazasının telefon numarasını bulmak. Test edenlerin yarısı orijinal siteyle, yarısı bizim tasarımımızla başlar; böylece alışkanlık iki sürümden birini kayırmaz. Beş kişiyle süreler bir işarettir, kanıt değil. Çizgi, henüz ölçülmedi demektir.</p>
+      <div class="table-wrap" role="region" aria-labelledby="people" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Test eden</th><th scope="col">İlk gördüğü</th><th scope="col">Orijinal (saniye)</th><th scope="col">Tasarımımız (saniye)</th></tr></thead>
+          <tbody>
+          <tr><th scope="row">1</th><td>Orijinal</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">2</th><td>Tasarımımız</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">3</th><td>Orijinal</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">4</th><td>Tasarımımız</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          <tr><th scope="row">5</th><td>Orijinal</td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td><td class="todo"><span aria-hidden="true">–</span><span class="sr-only">henüz ölçülmedi</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 id="why">Açıklayabileceğimiz tasarım kararları</h2>
+      <ul class="decisions">
+        <li><h3>Model kodu ve telefon üzerine kurulu</h3><p>Asbil'in müşterileri ve bayileri, sitenin kendi arama kutusunun da söylediği gibi, ürün koduyla arar. Bu yüzden ana sayfa tek ve büyük bir kod aramasıyla açılır, her üründe en büyük yazı koddur ve iki mağazanın telefonu da ilk ekrandadır.</p></li>
+        <li><h3>Kart duvarı değil, fiyat listesi</h3><p>Ürünler satır satır durur; kod, ad, stok ve fiyat her satırda aynı yerdedir, bu yüzden tek bir sütuna bakarak karşılaştırılabilir. Bağlantı her zaman ürün adıdır, adı olmayan bir resim asla değil.</p></li>
+        <li><h3>Önce telefon, sonra geniş ekranlar</h3><p>Temel CSS telefon için tek sütundur. 48em ve 64em'deki iki kırılma noktası tablet ve masaüstü için sütun ekler. Menü yalnızca JavaScript çalışırken bir düğmenin arkasına katlanır; bağlantılar hiçbir zaman kaybolmaz.</p></li>
+        <li><h3>Markayı koru, kontrastı düzelt</h3><p>Mağaza kendisi gibi görünsün diye Asbil'in mavisini ve turuncusunu koruduk, ama turuncuyu #f45d25'ten #c2410c'ye koyulaştırdık. Üzerindeki beyaz metnin kontrastı 3,26:1'den 5,18:1'e çıktı.</p></li>
+        <li><h3>Bulunup düzeltilebilen hatalar</h3><p>Her alanın görünür bir etiketi var. Hatalı alanlar hem kodda hem sözcüklerle işaretlenir ve en üstteki özet her birine bağlantı verir. Form, prototipin hiçbir şey göndermediğini açıkça söyler.</p></li>
+        <li><h3>İki dil, tek düğme</h3><p>Her sayfanın Türkçe ve İngilizce sürümü var. TR | EN düğmesi, aynı sayfanın diğer dildeki sürümüne giden sade bir bağlantıdır ve her sayfa kendi dilini bildirir; böylece ekran okuyucular metni doğru telaffuz eder.</p></li>
+      </ul>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong>Lefkoşa</strong><a href="tel:+903922273177">0392 227 31 77</a><address>Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</address></li>
+        <li><strong>Gazimağusa</strong><a href="tel:+905488509884">0548 850 98 84</a><address>Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</address></li>
+    </ul>
+    <nav aria-label="Kurumsal bağlantılar">
+      <ul class="foot-links">
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">Bu sayfalar SOFE514 Web Technologies and Services dersi için hazırlanmış bir öğrenci prototipidir (Grup 2). Asbil Bilişim LTD. ile bir bağlantısı yoktur. Ürün çizimleri ekibimize aittir.</p>
+  </div>
+</footer>
+</body>
+</html>

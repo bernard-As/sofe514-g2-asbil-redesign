@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asbil Bilişim: bilgisayar ve ağ ürünleri (öğrenci prototipi)</title>
+<meta name="claude:search" content="Home page of a student prototype, in Turkish and English, that redesigns a computer and networking shop website for accessibility. Visitors type a product model code into a large search box or call one of the two shops, whose phone numbers are shown in big type, and see new products as a price list.">
+<meta name="description" content="Ürün kodunu yazın, stok ve fiyatı görün ya da Lefkoşa ve Gazimağusa mağazalarını arayın. SOFE514 öğrenci prototipi.">
+<link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/archivo-latin-ext-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/atkinson-next-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/theme.js"></script>
+<script src="js/menu.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+<header>
+  <div class="notice">
+    <div class="wrap">
+      <p><strong>Öğrenci prototipi</strong>, resmi Asbil sitesi değil. <a href="karsilastirma.html">Önce ve sonra</a></p>
+      <div class="tools">
+        <nav class="lang" aria-label="Dil seçimi"><a href="index.html" lang="tr" hreflang="tr" aria-current="true">TR<span class="sr-only"> Türkçe</span></a><a href="en/index.html" lang="en" hreflang="en">EN<span class="sr-only"> English</span></a></nav>
+        <button class="theme-button" id="tema" type="button" aria-pressed="false">Koyu tema</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-header">
+    <div class="wrap header-bar">
+      <a class="logo" href="index.html"><span lang="tr">ASBİL</span> <span class="logo-sub" lang="tr">Bilişim</span><span class="sr-only">, ana sayfa</span></a>
+      <a class="header-call" href="tel:+903922273177">Lefkoşa 0392 227 31 77</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="ana-menu">Menü</button>
+      <nav class="site-nav" id="ana-menu" aria-label="Ana menü">
+        <ul><li><a href="index.html" aria-current="page">Ana sayfa</a></li><li><a href="urunler.html">Ağ ürünleri</a></li><li><a href="hakkimizda.html">Hakkımızda</a></li><li><a href="iletisim.html">İletişim</a></li></ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="icerik" tabindex="-1">
+
+  <section class="intro" aria-labelledby="baslik">
+    <div class="wrap intro-grid">
+      <div>
+        <h1 id="baslik">Ürün kodunu yazın, stoğu ve fiyatı görün</h1>
+        <form class="code-search" action="urunler.html" method="get" role="search">
+          <label for="q">Ürün kodu ya da adı</label>
+          <div class="search">
+            <input type="search" id="q" name="q" autocomplete="off">
+            <button class="button button--primary" type="submit">Ara</button>
+          </div>
+        </form>
+        <p class="examples">Örnek: <a href="urunler.html?q=RE190">RE190</a> <a href="urunler.html?q=CPE610">CPE610</a> <a href="urunler.html?q=WDA1220">WDA1220</a></p>
+      </div>
+
+      <section class="counter" aria-labelledby="ara">
+        <h2 id="ara">Ya da mağazayı arayın</h2>
+        <ul class="shops">
+        <li class="shop">
+          <h3>Lefkoşa</h3>
+          <a class="phone-xl" href="tel:+903922273177">0392 227 31 77</a>
+          <span class="phone-alt">Cep: <a href="tel:+905488509890">0548 850 98 90</a></span>
+          <address>Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</address>
+        </li>
+        <li class="shop">
+          <h3>Gazimağusa</h3>
+          <a class="phone-xl" href="tel:+905488509884">0548 850 98 84</a>
+          <address>Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</address>
+        </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="yeni">
+    <div class="wrap">
+      <div class="list-head">
+        <h2 id="yeni">Yeni gelen ağ ürünleri</h2>
+        <a href="urunler.html">Tüm ağ ürünleri (6)</a>
+      </div>
+      <div class="catalog-head" aria-hidden="true"><span>Ürün</span><span>Stok</span><span>Fiyat</span></div>
+      <ul class="catalog">
+        <li>
+          <article class="item">
+            <img class="item-img" src="img/cpe610-320.webp" srcset="img/cpe610-320.webp 320w, img/cpe610-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Direğe takılı, beyaz, düz panel dış mekân anteni çizimi" decoding="async">
+            <div class="item-main">
+              <h3 class="item-title"><a href="urun-cpe610.html"><span class="code">CPE610</span><span class="item-name">TP-Link 5 GHz 300 Mbps 23 dBi dış mekân CPE</span></a></h3>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>Stokta: 4 adet</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$105.00</p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="item">
+            <img class="item-img" src="img/re190-320.webp" srcset="img/re190-320.webp 320w, img/re190-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Üzerinde mavi Wi-Fi simgesi olan beyaz menzil genişletici çizimi" decoding="async">
+            <div class="item-main">
+              <h3 class="item-title"><a href="urun-re190.html"><span class="code">RE190</span><span class="item-name">TP-Link AC750 çift bantlı menzil genişletici</span></a></h3>
+            </div>
+            <p class="stock stock--no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7.5 12h9"/></svg><span>Stokta yok.<span class="stock-note"> Sipariş için arayın.</span></span></p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">İndirimli fiyat: </span>$30.00<del><span class="sr-only">Eski fiyat: </span>$37.00</del><span class="discount">%19 indirim</span></p>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="item">
+            <img class="item-img" src="img/tx-bt-320.webp" srcset="img/tx-bt-320.webp 320w, img/tx-bt-640.webp 640w" sizes="(min-width: 64em) 9.5rem, (min-width: 48em) 8rem, 5.5rem" width="320" height="240" alt="Kapağı yanında duran küçük siyah Bluetooth USB alıcı çizimi" decoding="async">
+            <div class="item-main">
+              <h3 class="item-title"><a href="urun-tx-bt.html"><span class="code">TXACBT01</span><span class="item-name">TX Bluetooth kablosuz müzik alıcısı</span></a></h3>
+            </div>
+            <p class="stock stock--yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3L17 9"/></svg>Stokta: 3 adet</p>
+            <div class="item-buy">
+              <p class="price"><span class="sr-only">Fiyat: </span>$9.00</p>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <p class="small-print spaced">Fiyatlar 15 Aralık 2026'da asbilonline.com'da görülen örneklerdir.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <ul class="foot-shops">
+        <li><strong>Lefkoşa</strong><a href="tel:+903922273177">0392 227 31 77</a><address>Atatürk Caddesi, Candemir 7 Apt. No: 26, Dükkan A, Yenişehir</address></li>
+        <li><strong>Gazimağusa</strong><a href="tel:+905488509884">0548 850 98 84</a><address>Eşref Bitlis Caddesi, Mesan Apt. C Blok, Dükkan 8, Serbest Liman Yolu</address></li>
+    </ul>
+    <nav aria-label="Kurumsal bağlantılar">
+      <ul class="foot-links">
+        <li><a href="hakkimizda.html">Hakkımızda</a></li>
+        <li><a href="iletisim.html">İletişim</a></li>
+        <li><a href="mailto:info@asbilbilisim.com">info@asbilbilisim.com</a></li>
+      </ul>
+    </nav>
+    <p class="footer-note">Bu sayfalar SOFE514 Web Technologies and Services dersi için hazırlanmış bir öğrenci prototipidir (Grup 2). Asbil Bilişim LTD. ile bir bağlantısı yoktur. Ürün çizimleri ekibimize aittir.</p>
+  </div>
+</footer>
+<script type="module" src="js/keep-fields.js"></script>
+</body>
+</html>
