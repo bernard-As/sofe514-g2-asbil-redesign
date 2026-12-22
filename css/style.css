@@ -1,0 +1,861 @@
+/* =====================================================================
+   Asbil Bilişim redesign: SOFE514 Group 2, student prototype
+   ---------------------------------------------------------------------
+   The idea: a parts counter. People who buy networking gear search by
+   model code, check stock and price, then phone the shop. So:
+   - the model code is the biggest thing on every product,
+   - products are a price list (code, name, stock, price), not cards,
+   - the shops' phone numbers are on the first screen.
+
+   Mobile first: the rules at the top are for phones. Wider screens are
+   added further down with two breakpoints:
+     48em (768px)  = tablet       (section 13)
+     64em (1024px) = desktop      (section 14)
+   No CSS framework: all layout is our own Flexbox and Grid.
+   ===================================================================== */
+
+
+/* 1. FONTS -------------------------------------------------------------
+   Archivo: condensed and heavy, for model codes, prices, phone numbers
+   and headings, like the labels printed on product boxes. It is a
+   "variable" font: one file holds every weight (wght) and width (wdth).
+   Atkinson Hyperlegible Next: body text. Designed for readers with low
+   vision. We use "Next" because the older version has no capital İ.
+   Each font has a "latin" file and a "latin-ext" file with Turkish
+   letters (ş ğ İ). unicode-range makes the browser download the second
+   one only when the page uses those letters.
+   We cut the font files down to the letters, weights and widths this
+   site uses: Archivo went from 176 KB to 57 KB, Atkinson to 20 KB. Both use
+   font-display: optional and are preloaded in each page's <head>. If it has not arrived almost at once, the
+   browser keeps the fallback font for that visit instead of swapping it
+   in later, which would make the page jump. */
+@font-face {
+  font-family: "Archivo";
+  font-weight: 700 900;
+  font-stretch: 75% 112%;
+  font-display: optional;
+  src: url("../fonts/archivo-latin-wdth-normal.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+2013-2014, U+2018-201D, U+2026, U+20AC;
+}
+@font-face {
+  font-family: "Archivo";
+  font-weight: 700 900;
+  font-stretch: 75% 112%;
+  font-display: optional;
+  src: url("../fonts/archivo-latin-ext-wdth-normal.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("../fonts/atkinson-next-latin.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+2013-2014, U+2018-201D, U+2026, U+203A, U+20AC;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-weight: 400 700;
+  font-display: optional;
+  src: url("../fonts/atkinson-next-latin-ext.woff2") format("woff2");
+  unicode-range: U+011E-011F, U+0130, U+015E-015F;
+}
+
+
+/* 2. COLOURS AND THEMES ---------------------------------------------------
+   Every colour lives here as light-dark(light value, dark value).
+   The browser picks one side from color-scheme:
+   - by default "light dark": follow the visitor's system setting,
+   - data-theme="light" or "dark" on <html>: the visitor pressed the theme
+     button (js/theme.js), or the Claude artifact viewer chose a theme.
+   Contrast with the background is in brackets, light / dark. WCAG asks
+   4.5:1 for normal text and 3:1 for the borders of form fields.
+   We kept Asbil's blue. We darkened Asbil's orange: white text on the
+   original #f45d25 is only 3.26:1; on #c2410c it is 5.18:1. */
+:root {
+  color-scheme: light dark;
+  --paper:    light-dark(#ffffff, #101318);
+  --ink:      light-dark(#1b1e25, #eceff4);   /* text            (16.7 / 16.2) */
+  --muted:    light-dark(#4b5262, #b2b9c6);   /* quiet text      (7.8 / 9.4) */
+  --rule:     light-dark(#d5d9e0, #2c323d);   /* dividing lines, decoration only */
+  --field:    light-dark(#4b5262, #6b7383);   /* form field borders (7.8 / 3.9) */
+  --sign:     light-dark(#0047bb, #8fb3ff);   /* model codes and links (8.0 / 8.9) */
+  --band:     light-dark(#0047bb, #0b3a8f);   /* header band, white text on it (8.0 / 10.4) */
+  --on-sign:  #ffffff;
+  --tag:      light-dark(#c2410c, #ff8f5e);   /* Asbil orange: main buttons, discounts */
+  --tag-deep: light-dark(#9a3412, #ffb08f);   /* button hover */
+  --on-tag:   light-dark(#ffffff, #101318);   /* text on --tag (5.2 / 8.3) */
+  --ok:       light-dark(#146c38, #7fd8a0);   /* "in stock" (6.5 / 10.8) */
+  --error:    light-dark(#b3261e, #ffb4a9);   /* form errors (6.5 / 11.0) */
+  --base:     light-dark(#1b1e25, #07090c);   /* footer and prototype strip */
+  --on-base:  #c9cfd9;                        /* (10.7 / 12.7) */
+  --base-link: #9fb9ff;                       /* (8.6 / 10.3) */
+  --focus:    #ffd633;                        /* yellow focus halo */
+  --plate:    light-dark(#ffffff, #c4cbd6);   /* behind product drawings: white, or soft grey in dark mode */
+  --display: "Archivo", "Arial Narrow", sans-serif;
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"]  { color-scheme: dark; }
+
+
+/* 3. BASE ---------------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+
+body {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  font-size: 1.0625rem;          /* 17px on phones */
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+/* Headings use the condensed display face. */
+h1, h2 {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 78%;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: 2.625rem; }
+h2 { font-size: 1.875rem; }
+h3 { font-size: 1.125rem; line-height: 1.25; margin: 0 0 0.375em; }
+p  { margin: 0 0 1em; max-width: 66ch; }   /* readable line length */
+
+img { display: block; max-width: 100%; height: auto; }
+
+a { color: var(--sign); text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 3px; }
+
+/* Visible focus for keyboard users on every link, button and field:
+   a dark outline plus a yellow halo shows on white, blue and orange. */
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--focus);
+}
+/* <main> receives focus from the skip link; it needs no ring itself. */
+main:focus, main:focus-visible { outline: none; box-shadow: none; }
+
+/* Text that only screen readers announce, e.g. "Fiyat:" before a price. */
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* "Skip to content": off screen until it receives keyboard focus. */
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0.5rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--paper);
+  border: 3px solid var(--ink);
+}
+.skip-link:focus { left: 0.5rem; }
+
+/* Centred column with side padding. */
+.wrap {
+  width: 100%;
+  max-width: 74rem;
+  margin-inline: auto;
+  padding-inline: 1.125rem;
+}
+.section { padding-block: 2.5rem; }
+.lead { font-size: 1.1875rem; color: var(--muted); }
+.small-print { font-size: 0.9375rem; color: var(--muted); }
+.spaced { margin-top: 1rem; }
+
+
+/* 4. PROTOTYPE STRIP (the brief: "label it clearly as a prototype") ----- */
+.notice { background: var(--base); color: var(--on-base); font-size: 0.9375rem; }
+.notice p { margin: 0; padding-block: 0.5rem; max-width: none; }
+.notice strong { color: #ffffff; }
+.notice a { color: var(--base-link); font-weight: 700; }
+.notice .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 0.75rem; }
+.notice p { flex: 1 1 auto; min-width: 0; }
+
+/* The strip holds the two controls that change how the page is shown:
+   language and theme. The blue band below is only the shop sign.
+   Language switch: two links to the same page in each language. The current
+   one is filled in and marked with aria-current for screen readers. */
+.tools { display: flex; flex: none; gap: 0.375rem; padding-block: 0.375rem; }
+.lang { display: flex; gap: 0.375rem; }
+.notice .lang a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 32px;
+  padding: 0 0.5rem;
+  color: var(--on-base);
+  text-decoration: none;
+  border: 2px solid var(--on-base);
+  border-radius: 4px;
+}
+.notice .lang a:hover { text-decoration: underline; }
+.notice .lang a[aria-current="true"] { background: var(--on-base); color: var(--base); }
+
+
+/* 5. HEADER: a flat Asbil-blue band, like the shop sign -----------------
+   Phone layout (grid areas):   logo   button
+                                call   call
+                                nav    nav                              */
+.site-header { background: var(--band); color: var(--on-sign); }
+.header-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas:
+    "logo button"
+    "call call"
+    "nav  nav";
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-block: 0.875rem;
+}
+.site-header a { color: var(--on-sign); }
+
+.logo {
+  grid-area: logo;
+  font-family: var(--display);
+  font-weight: 900;
+  font-stretch: 112%;
+  font-size: 1.875rem;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+.logo .logo-sub { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 1rem; font-weight: 400; letter-spacing: 0; }
+
+.header-call {
+  grid-area: call;
+  justify-self: start;
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 85%;
+  font-size: 1.125rem;
+}
+
+.menu-button {
+  grid-area: button;
+  min-height: 44px;               /* large enough to tap */
+  padding: 0.5rem 0.875rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--on-sign);
+  background: transparent;
+  border: 2px solid var(--on-sign);
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* Both header buttons need JavaScript, so they show only when the "js"
+   class is on <html>. theme.js sets it in <head>, before the page is first
+   drawn, so the header never changes height while the page loads. */
+.menu-button, .theme-button { display: none; }
+.js .menu-button { display: inline-block; }
+.js .theme-button { display: inline-flex; align-items: center; }
+
+/* Theme button: one fixed label ("Koyu tema" = dark theme) and
+   aria-pressed="true" or "false", the standard pattern for an on/off
+   button. It sits in the top strip and looks like the TR / EN switch:
+   "on" is filled in. The icon is a circle, half filled. */
+.theme-button {
+  min-height: 32px;
+  padding: 0 0.625rem;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--on-base);
+  background: transparent;
+  border: 2px solid var(--on-base);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.theme-button::before {
+  content: "";
+  display: inline-block;
+  width: 0.9em; height: 0.9em;
+  margin-right: 0.45em;
+  vertical-align: -0.1em;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  background: linear-gradient(90deg, currentColor 50%, transparent 50%);
+}
+.theme-button[aria-pressed="true"] { background: var(--on-base); color: var(--base); }
+/* The icon is drawn with CSS: three bars, or a cross when the menu is open. */
+.menu-button::before {
+  content: "";
+  display: inline-block;
+  width: 1rem; height: 0.75rem;
+  margin-right: 0.5rem;
+  vertical-align: -0.05em;
+  background: linear-gradient(currentColor 0 0) top / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) center / 100% 2px no-repeat,
+              linear-gradient(currentColor 0 0) bottom / 100% 2px no-repeat;
+}
+.menu-button[aria-expanded="true"]::before {
+  background: linear-gradient(45deg, transparent 45%, currentColor 45% 55%, transparent 55%),
+              linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+}
+
+.site-nav { grid-area: nav; }
+.site-nav ul { list-style: none; margin: 0.5rem 0 0; padding: 0; }
+.site-nav a {
+  display: block;
+  padding: 0.75rem 0;
+  font-weight: 700;
+  text-decoration: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+.site-nav a:hover, .site-nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+/* With JavaScript ("js" class on <html>) the menu is folded away on phones
+   until the button opens it; without JavaScript the links simply stay visible. */
+.js .site-nav { display: none; }
+.js .site-nav.is-open { display: block; }
+
+
+/* 6. BUTTONS AND FORM FIELDS ------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.button--primary { background: var(--tag); color: var(--on-tag); }
+.button--primary:hover { background: var(--tag-deep); color: var(--on-tag); }
+.button--quiet { background: transparent; color: var(--ink); border-color: var(--ink); }
+.button--quiet:hover { background: var(--ink); color: var(--paper); }
+
+label, .label { display: block; font-weight: 700; margin-bottom: 0.25rem; }
+.hint { display: block; color: var(--muted); font-size: 0.9375rem; margin-bottom: 0.375rem; }
+
+input[type="text"], input[type="search"], input[type="email"], input[type="tel"],
+select, textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.5rem 0.75rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--paper);
+  border: 2px solid var(--field);    /* above the 3:1 needed, both themes */
+  border-radius: 6px;
+}
+textarea { min-height: 9rem; resize: vertical; }
+input[type="checkbox"] { width: 1.375rem; height: 1.375rem; accent-color: var(--sign); flex: none; }
+/* Same specificity as input[type="text"] and written after it, so it wins. */
+input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--error); border-width: 3px; }
+
+.field { margin-bottom: 1.25rem; }
+.field-error { color: var(--error); font-weight: 700; margin: 0.375rem 0 0; }
+/* An "!" in a circle. The text after "/" is what screen readers say: nothing. */
+.field-error::before {
+  content: "!";
+  content: "!" / "";
+  display: inline-grid;
+  place-items: center;
+  width: 1.3em; height: 1.3em;
+  margin-right: 0.4em;
+  border-radius: 50%;
+  font-size: 0.85em;
+  line-height: 1;
+  color: var(--paper);
+  background: var(--error);
+}
+.check { display: flex; align-items: center; gap: 0.625rem; font-weight: 400; }
+
+
+/* 7. HOME: search by model code, or call the shop ------------------------ */
+.intro { padding-block: 2.25rem 2.5rem; border-bottom: 1px solid var(--rule); }
+.intro h1 { font-size: 2.75rem; max-width: 14ch; }
+
+.code-search label { font-size: 1.125rem; }
+.search { display: flex; gap: 0.5rem; max-width: 38rem; }
+.search input {
+  flex: 1;
+  min-width: 0;
+  min-height: 3.5rem;
+  font-size: 1.25rem;
+  border: 3px solid var(--ink);
+}
+.search .button {
+  min-height: 3.5rem;
+  padding-inline: 1.375rem;
+  font-family: var(--display);
+  font-stretch: 85%;
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.examples { margin-top: 0.875rem; color: var(--muted); }
+.examples a { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: 1.0625rem; margin-right: 0.375rem; }
+
+
+/* 8. THE COUNTER: the shops and their phone numbers -----------------------
+   Used on the home page, the about page and the contact page. */
+.counter { margin-top: 2rem; padding-top: 1.25rem; border-top: 6px solid var(--ink); }
+.counter h2 { font-size: 1.5rem; }
+.shops { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+.shop h3 { font-size: 1rem; color: var(--muted); margin-bottom: 0.125rem; }
+.phone-xl {
+  display: inline-block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 82%;
+  font-size: 2.25rem;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.phone-xl:hover { color: var(--sign); }
+.phone-alt { display: block; font-weight: 700; margin-top: 0.125rem; }
+.shop address { font-style: normal; color: var(--muted); font-size: 0.9375rem; margin-top: 0.375rem; max-width: 30ch; }
+
+
+/* 9. THE PRICE LIST: one product per row -------------------------------
+   Phone:   picture  code, name, stock
+            price and button under both
+   Tablet+: picture | code, name, stock | price and button (section 13) */
+.list-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1.5rem; }
+.catalog { list-style: none; margin: 0; padding: 0; border-top: 3px solid var(--ink); }
+.catalog > li { border-bottom: 1px solid var(--rule); }
+
+.item {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  grid-template-areas:
+    "img  main"
+    "img  stock"
+    "buy  buy";
+  gap: 0.5rem 1rem;
+  padding-block: 1.125rem;
+}
+.item-img { grid-area: img; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: var(--plate); border-radius: 4px; }
+.item-main { grid-area: main; }
+.item-buy { grid-area: buy; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; }
+
+/* The product heading is an h2 on the list page and an h3 on the home page;
+   reset the heading style so both look the same. */
+.item-title {
+  margin: 0 0 0.25rem;
+  font-family: "Atkinson Hyperlegible Next", sans-serif;
+  font-size: inherit;
+  font-weight: 700;
+  font-stretch: normal;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+.code {
+  display: block;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--sign);
+}
+.item-name { display: block; font-weight: 700; margin-top: 0.25rem; }
+.item-title a { color: inherit; text-decoration: none; }
+.item-title a .item-name { text-decoration: underline; text-decoration-thickness: 1px; }
+.item-title a:hover .code, .item-title a:hover .item-name { text-decoration: underline; text-decoration-thickness: 2px; }
+.item-desc { color: var(--muted); margin: 0 0 0.375rem; }
+
+.price {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 1.875rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.price del { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 1rem; font-weight: 400; color: var(--muted); margin-left: 0.375rem; }
+.discount { display: block; font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 0.9375rem; font-weight: 700; color: var(--tag); margin-top: 0.25rem; }
+
+/* Stock is shown with words and an icon, never by colour alone. */
+.stock { grid-area: stock; display: flex; align-items: flex-start; gap: 0.375rem; margin: 0; line-height: 1.3; }
+.stock-note { display: block; font-size: 0.9375rem; }
+
+/* Column heads of the price list: shown from tablet width only, and hidden
+   from screen readers, because every row already says "Stokta" and "Fiyat"
+   in its own words. */
+.catalog-head { display: none; }
+.catalog-head[hidden] { display: none !important; }
+
+/* "Bu ürünü sor" leads to the contact page, so it looks like a link, not a
+   button. min-height keeps a 44px tap area. */
+.ask { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+.stock svg { width: 1.125rem; height: 1.125rem; flex: none; margin-top: 0.05em; }
+.stock--yes { color: var(--ok); font-weight: 700; }
+.stock--no { color: var(--muted); }
+
+/* Arriving from the home page at urunler.html#re190 marks that row. */
+.catalog > li:target { box-shadow: inset 6px 0 0 var(--sign); }
+.catalog > li:target .item { padding-left: 1rem; }
+
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0.25rem; margin: 0 0 1rem; padding: 0; }
+.breadcrumb li + li::before { content: "›"; margin-right: 0.375rem; color: var(--muted); }
+
+.filters { gap: 1rem; margin-bottom: 1.25rem; }
+/* The filters and the 3D slider need JavaScript: shown only with the "js"
+   class (set in <head> by theme.js), so nothing pops in after the page draws. */
+.filters { display: none; }
+.js .filters { display: grid; }
+.filters .field { margin: 0; }
+.result-count { font-weight: 700; margin-bottom: 0.75rem; }
+
+
+/* 10. ABOUT: a dated timeline (an ordered list, because it is a sequence) */
+.timeline { list-style: none; margin: 0 0 2rem; padding: 0; border-top: 3px solid var(--ink); }
+.timeline li { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--rule); }
+.timeline .year {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 75%;
+  font-size: 2.25rem;
+  line-height: 1;
+  color: var(--sign);
+}
+.timeline p { margin: 0; }
+.values { padding-left: 1.25rem; }
+.values li { margin-bottom: 0.375rem; }
+
+
+/* 11. CONTACT FORM ------------------------------------------------------ */
+.contact-form { max-width: 40rem; }
+.error-summary {
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  border: 3px solid var(--error);
+}
+.error-summary h2 { font-size: 1.5rem; color: var(--error); }
+.error-summary ul { margin: 0; padding-left: 1.25rem; }
+.error-summary a { color: var(--error); font-weight: 700; }
+.form-status:not(:empty) {
+  padding: 1rem 1.25rem;
+  border-left: 6px solid var(--ok);
+  font-weight: 700;
+}
+
+
+/* 12. FOOTER AND COMPARISON PAGE ---------------------------------------- */
+.site-footer { margin-top: 3rem; padding-block: 2.5rem; background: var(--base); color: var(--on-base); font-size: 0.9375rem; }
+.site-footer a { color: var(--base-link); }
+.site-footer address { font-style: normal; }
+.site-footer ul { list-style: none; margin: 0; padding: 0; }
+.site-footer li { margin-bottom: 0.25rem; }
+.footer-note { border-top: 1px solid #3a404c; padding-top: 1rem; margin-top: 2rem; max-width: none; }
+
+/* position: relative keeps the screen-reader-only text inside the scroll box;
+   without it, that hidden text would make the whole page scroll sideways. */
+.table-wrap { position: relative; overflow-x: auto; margin-bottom: 1.5rem; }
+table { border-collapse: collapse; width: 100%; min-width: 34rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; vertical-align: top; padding: 0.625rem 0.75rem 0.625rem 0; border-bottom: 1px solid var(--rule); }
+thead th { border-bottom: 3px solid var(--ink); }
+td strong { color: var(--ok); }
+td.todo { color: var(--muted); }
+.arrow { width: 1em; height: 0.75em; margin-inline: 0.25em; vertical-align: -0.05em; }
+.shots { display: grid; gap: 1.5rem; }
+figure { margin: 0; }
+figure img { border: 1px solid var(--rule); }
+figcaption { font-size: 0.9375rem; color: var(--muted); margin-top: 0.5rem; }
+.phone-shot { max-width: 18rem; }
+.decisions { display: grid; gap: 0; padding: 0; list-style: none; border-top: 3px solid var(--ink); }
+.decisions li { padding-block: 1.125rem; border-bottom: 1px solid var(--rule); }
+.decisions p { margin: 0; }
+code { font-size: 0.95em; }
+
+
+/* 13. TABLET: 48em (768px) and wider --------------------------------------
+   Header becomes:   logo   call
+                     nav    nav     (links in one row)                   */
+@media (min-width: 48em) {
+  body { font-size: 1.125rem; }
+  h1 { font-size: 3.25rem; }
+  .intro h1 { font-size: 3.75rem; }
+
+  .notice .wrap { flex-wrap: nowrap; }     /* strip text and controls on one line */
+  .header-bar { grid-template-columns: 1fr auto; grid-template-areas: "logo call" "nav nav"; }
+  .header-call { justify-self: end; }
+  .js .menu-button { display: none; }      /* no menu button needed */
+  .js .site-nav { display: block; }        /* links always visible */
+  .site-nav ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; margin: 0.25rem 0 0; }
+  .site-nav a { border-top: 0; padding: 0.375rem 0; }
+
+  /* One column template shared by the heads and every row, so code,
+     stock and price sit in the same place on every line. */
+  :root { --cols: 8rem minmax(0, 1fr) 9.5rem 9.5rem; }
+  .catalog-head, .item { display: grid; grid-template-columns: var(--cols); column-gap: 1.5rem; }
+  .catalog-head {
+    padding-block: 0.375rem;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--muted);
+    border-bottom: 3px solid var(--ink);
+  }
+  .catalog-head span:first-child { grid-column: 2; }
+  .catalog-head span:last-child { text-align: right; }
+  .catalog { border-top: 0; }
+  .item { grid-template-areas: "img main stock buy"; align-items: start; }
+  .item .stock { padding-top: 0.2rem; }
+  .item-buy { flex-direction: column; align-items: flex-end; justify-content: flex-start; text-align: right; }
+
+  .shops { grid-template-columns: 1fr 1fr; }
+  .filters { grid-template-columns: 2fr 1fr; align-items: end; }
+  .filters .check { grid-column: 1 / -1; }
+  .name-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem; }
+  .shots { grid-template-columns: 1fr 1fr; }
+  .timeline li { grid-template-columns: 8rem 1fr; }
+  .timeline .year { font-size: 3rem; }
+}
+
+
+/* 14. DESKTOP: 64em (1024px) and wider ------------------------------------
+   Header becomes one row:   logo   nav   call
+   Home intro becomes two columns: search on the left, counter on the right. */
+@media (min-width: 64em) {
+  .header-bar { grid-template-columns: auto 1fr auto; grid-template-areas: "logo nav call"; gap: 1.75rem; }
+  .site-nav ul { margin: 0; }
+
+  .intro { padding-block: 3.5rem 4rem; }
+  .intro-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 4.5rem; align-items: end; }
+  .intro .counter { margin-top: 0; }
+  .intro .shops { grid-template-columns: 1fr; gap: 1.25rem; }
+  .intro h1 { font-size: 4.5rem; }
+
+  :root { --cols: 9.5rem minmax(0, 1fr) 11rem 12rem; }
+  .filters { grid-template-columns: 2fr 1fr 1fr; }
+  .filters .check { grid-column: auto; }
+  .about-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 4rem; align-items: start; }
+  .about-grid .counter { margin-top: 0; }
+  .about-grid .shops { grid-template-columns: 1fr; }
+  .phone-xl { font-size: 2.5rem; }
+}
+
+
+/* 15. Visitors who ask for less motion get none. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+
+/* 16. PRODUCT PAGE AND ITS 3D MODEL -----------------------------------------
+   The model is built from boxes. Each .part is one box, sized by --w (width),
+   --h (height), --d (depth) and placed by --x, --y, --z. It holds six .face
+   elements, each turned and pushed out to one side of the box. The browser
+   draws them in 3D because of transform-style: preserve-3d and perspective.
+   No WebGL and no library: only CSS transforms, so the page stays fast.
+   model.js changes two numbers: --ry turns the model sideways (around the
+   upright axis) and --rx turns it up and down (around the level axis), each
+   all the way round. --shadow fades the floor shadow when the model is seen
+   from below or upside down. */
+.product-top { display: grid; gap: 1.5rem; }
+.viewer { margin: 0; }
+.stage {
+  position: relative;
+  height: 19rem;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  perspective: 1000px;
+  perspective-origin: 50% 35%;
+  background: light-dark(#eef1f5, #c4cbd6);   /* light in both themes, like the product plates, so dark products stay visible */
+  border-top: 3px solid var(--ink);
+  touch-action: pinch-zoom;          /* a drag in any direction turns the model; pinch zoom still works */
+  cursor: grab;
+  user-select: none;
+}
+.stage:active { cursor: grabbing; }
+.floor {
+  position: absolute;
+  bottom: 2.25rem;
+  width: 60%;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.14);
+  filter: blur(6px);
+  opacity: var(--shadow, 1);
+}
+.model {
+  --s: 0.8;                          /* phones: a little smaller */
+  position: relative;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform: scale(var(--s)) rotateX(var(--rx, -15deg)) rotateY(var(--ry, -30deg));
+}
+.part {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: translate3d(var(--x), var(--y), var(--z));
+}
+.face {
+  position: absolute;
+  width: var(--fw);
+  height: var(--fh);
+  left: calc(var(--fw) / -2);
+  top: calc(var(--fh) / -2);
+  background: var(--c);
+  backface-visibility: hidden;
+}
+/* Front and back are width x height; sides are depth x height; top and bottom
+   are width x depth. Darker sides and a lighter top fake light from above. */
+.f-front  { --fw: var(--w); --fh: var(--h); transform: translateZ(calc(var(--d) / 2)); }
+.f-back   { --fw: var(--w); --fh: var(--h); transform: rotateY(180deg) translateZ(calc(var(--d) / 2)); filter: brightness(0.7); }
+.f-right  { --fw: var(--d); --fh: var(--h); transform: rotateY(90deg) translateZ(calc(var(--w) / 2)); filter: brightness(0.8); }
+.f-left   { --fw: var(--d); --fh: var(--h); transform: rotateY(-90deg) translateZ(calc(var(--w) / 2)); filter: brightness(0.72); }
+.f-top    { --fw: var(--w); --fh: var(--d); transform: rotateX(90deg) translateZ(calc(var(--h) / 2)); filter: brightness(1.15); }
+.f-bottom { --fw: var(--w); --fh: var(--d); transform: rotateX(-90deg) translateZ(calc(var(--h) / 2)); filter: brightness(0.55); }
+.m-round .f-front, .m-round .f-back { border-radius: 10px; }
+
+/* Details printed on the front faces */
+.f-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+.m-icon { width: 46px; height: 36px; }
+.m-blue .m-icon { color: #0047bb; }
+.m-white .m-icon { color: #ffffff; width: 26px; height: 26px; }
+.m-dot { width: 10px; height: 10px; border-radius: 50%; background: #3bb273; margin-bottom: 18px; }
+.m-dish { width: 74px; height: 74px; border-radius: 50%; background: radial-gradient(circle, #e4e9f1 0 22%, #f8fafc 23% 60%, #e1e6ee 61%); border: 3px solid #e1e6ee; }
+.m-leds { display: flex; gap: 8px; }
+.m-leds i { width: 8px; height: 8px; border-radius: 50%; background: #3bb273; }
+.m-leds i.off { background: #c9d2e0; }
+.m-leds i.amber { background: #f0a53a; }
+.m-grille { width: 62px; height: 56px; background: radial-gradient(circle, #cfd6e1 2.2px, transparent 2.6px) 0 0 / 12px 12px; }
+.m-eth { width: 28px; height: 16px; background: #3a404c; border-radius: 2px; }
+.m-ports { display: flex; gap: 6px; }
+.m-port { position: relative; width: 22px; height: 18px; background: #0d0f13; border: 2px solid #5a6170; }
+.m-port .m-led { position: absolute; top: -9px; left: 5px; width: 8px; height: 4px; background: #3bb273; }
+.m-port:nth-child(3n) .m-led { background: #f0a53a; }
+.m-power { position: absolute; right: 10px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: #3bb273; }
+.m-stripe { position: absolute; left: 0; right: 0; top: 55%; height: 5px; background: #b4322a; }
+.m-usb { display: flex; gap: 8px; }
+.m-usb span { width: 9px; height: 7px; background: #8a93a1; }
+
+.rotate { display: none; }
+.js .rotate { display: grid; }
+.rotate { grid-template-columns: auto 1fr; align-items: center; gap: 0 0.75rem; padding: 0.5rem 0 0.25rem; }
+.rotate-title { margin: 0; font-weight: 700; }
+/* "Başa al" puts both angles back to where the page started. */
+.rotate-reset {
+  justify-self: end;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--ink);
+  background: transparent;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.rotate label { margin: 0; }
+.rotate input[type="range"] { width: 100%; min-height: 44px; accent-color: var(--sign); }
+
+.product-title { margin-bottom: 0.75rem; }
+.product-title .code { font-size: 3rem; }
+.product-title .item-name { font-family: "Atkinson Hyperlegible Next", sans-serif; font-size: 1.25rem; font-weight: 700; font-stretch: normal; letter-spacing: 0; line-height: 1.3; margin-top: 0.375rem; }
+.buy-box .price { margin-bottom: 0.5rem; }
+.buy-box .stock { margin-bottom: 1.25rem; }
+.call-line { margin-top: 1.5rem; }
+.call-line .phone-xl { display: block; }
+.product-more { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 3px solid var(--ink); }
+.specs { display: grid; grid-template-columns: max-content 1fr; gap: 0.5rem 1.25rem; margin: 0 0 1rem; }
+.specs dt { font-weight: 700; }
+.specs dd { margin: 0; }
+.feats { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.feats li { padding: 0.125rem 0.5rem; border: 2px solid var(--ink); border-radius: 4px; font-weight: 700; }
+.others { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.others li { border-bottom: 1px solid var(--rule); }
+.others a { display: block; padding: 0.625rem 0; }
+.others .code { display: inline; font-size: 1.25rem; margin-right: 0.375rem; }
+
+@media (min-width: 48em) {
+  .stage { height: 24rem; }
+  .model { --s: 1; }
+}
+@media (min-width: 64em) {
+  .product-top { grid-template-columns: 1.25fr 1fr; gap: 3rem; align-items: start; }
+  .stage { height: 28rem; }
+  .model { --s: 1.15; }
+}
+
+
+
+/* 17. COMPARISON PAGE: THE RESULT FIRST -------------------------------------
+   Each line reads like a marked-down price tag: the old value struck through
+   and quiet, the new value large. Screen readers hear "önce 27, sonra 0"
+   from the hidden words, because most of them skip <del> and <ins>. */
+.tally { list-style: none; margin: 0 0 1rem; padding: 0; border-top: 3px solid var(--ink); }
+.tally li { display: grid; gap: 0.25rem 1.5rem; padding-block: 0.875rem; border-bottom: 1px solid var(--rule); }
+.tally-what { font-weight: 700; }
+.tally-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-stretch: 80%;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.tally del { font-size: 1.25rem; font-weight: 700; color: var(--muted); margin-right: 0.5rem; }
+.tally ins { text-decoration: none; }
+/* In wide tables the row names stay in view while the rest scrolls sideways. */
+.table-wrap th[scope="row"] { position: sticky; left: 0; background: var(--paper); }
+@media (min-width: 48em) {
+  .tally li { grid-template-columns: 1fr auto; align-items: baseline; }
+  .tally-num { text-align: right; }
+}
+
+
+/* 18. CONTACT PAGE ON DESKTOP: shops on the left, form on the right.
+   The HTML order (call first, then write) stays the reading and Tab order. */
+@media (min-width: 64em) {
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 4.5rem; align-items: start; }
+  .contact-grid .counter { margin-top: 0; position: sticky; top: 1.5rem; }
+  .contact-grid .shops { grid-template-columns: 1fr; }
+  .contact-grid > .section { padding-top: 0; }
+}
+
+
+/* 19. COMPACT FOOTER: one line per shop, the company links in one row.
+   A hairline keeps the footer's edge visible in dark mode. */
+.site-footer { border-top: 1px solid var(--rule); }
+.foot-shops { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.875rem; }
+.foot-shops strong { color: #ffffff; margin-right: 0.5rem; }
+.foot-shops address { font-style: normal; }
+.foot-links { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
+@media (min-width: 48em) {
+  .foot-shops { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+}
+
+
+/* 20. TYPE POLISH ----------------------------------------------------------
+   Balanced headings (no single word alone on the last line), the search box
+   in the same face as the model codes it looks for, and every number you
+   dial or pay in that face too. */
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+.search input { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-size: 1.5rem; letter-spacing: 0.01em; }
+.phone-alt a, .site-footer a[href^="tel:"], .price del { font-family: var(--display); font-weight: 700; font-stretch: 85%; font-variant-numeric: tabular-nums; }
+.site-footer a[href^="tel:"] { font-size: 1.0625rem; }
